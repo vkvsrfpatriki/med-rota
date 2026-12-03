@@ -495,8 +495,8 @@ body>.portalGate.portalPhotoLogin,body>.portalLoading{flex:1;min-height:0}
 <div id="portalLoading" role="status" style="padding:20px;text-align:center"><span id="portalLoadingText">Проверяем вход…</span> <button id="portalLoadingRetry" class="action secondary" type="button" hidden onclick="location.reload()">Повторить</button></div>
 <section id="portalGate" class="portalGate portalPhotoLogin" aria-labelledby="portalLoginTitle" hidden>
  <div class="portalLoginCard">
- <span class="portalLoginEmblem" aria-hidden="true"><img src="./logo-vk.png" alt="" class="portalLogoImage"></span>
- <h1 id="portalLoginTitle">Военный Комиссариат</h1>
+ <span class="portalLoginEmblem" aria-hidden="true"><span aria-hidden="true" style="font-size:32px;color:#20b89a;font-weight:900">✚</span></span>
+ <h1 id="portalLoginTitle">Медицинская рота</h1>
  <p id="portalAuthStatus" role="status"></p><button id="portalRetry" class="action secondary" type="button" hidden onclick="location.reload()">Повторить</button>
  <button id="portalDiscord" class="action discordEntry" type="button" disabled>Войти через Discord</button>
  <section id="portalPending" hidden>
@@ -513,7 +513,7 @@ body>.portalGate.portalPhotoLogin,body>.portalLoading{flex:1;min-height:0}
 <div class="shell" hidden>
 <header class="top portalTop">
  <div class="portalTopInner">
- <a class="brand homeBrand" href="./" data-go="reports"><span class="emblem" aria-hidden="true"><img src="./logo-vk.png" alt="" class="portalLogoImage"></span><h1>Военный Комиссариат</h1></a>
+ <a class="brand homeBrand" href="./" data-go="reports"><span class="emblem" aria-hidden="true"><span aria-hidden="true" style="font-size:32px;color:#20b89a;font-weight:900">✚</span></span><h1>Медицинская рота</h1></a>
  <div class="topright">
   <div class="role" id="roleLabel" aria-live="polite">Сотрудник</div>
   <div id="portalStaffMode" class="headerMode" role="group" aria-label="Режим просмотра портала" hidden>
@@ -529,7 +529,7 @@ body>.portalGate.portalPhotoLogin,body>.portalLoading{flex:1;min-height:0}
 <div class="layout">
 <aside><div class="navtitle">Навигация</div><nav class="nav" id="nav">
 <button type="button" class="active" data-page="reports" aria-current="page"><span class="ico">▤</span>Отчёты за неделю</button>
-<button type="button" data-page="rating"><span class="ico" aria-hidden="true"><img src="./logo-vk.png" alt="" class="portalLogoImage"></span>Топ сотрудников</button>
+<button type="button" data-page="rating"><span class="ico" aria-hidden="true"><span aria-hidden="true" style="font-size:32px;color:#20b89a;font-weight:900">✚</span></span>Топ сотрудников</button>
 <a class="portalGuideLink" href="./help/"><span class="ico" aria-hidden="true">?</span>Как пользоваться порталом</a>
 <div id="weeklyAdministration" class="navLeadership" hidden>
  <div class="navtitle">Для руководства</div>
@@ -615,7 +615,7 @@ body>.portalGate.portalPhotoLogin,body>.portalLoading{flex:1;min-height:0}
 const pages = {
  reports:["Отчёты","Еженедельный отчёт и история отправок","reports.jpg","Здесь будет двухпанельный редактор: форма слева и автоматически формируемый официальный документ справа. Доступны PDF и PNG."],
  training:["Обучение","Лекции для стажёров","training.jpg"],
- staff:["Руководящий состав","Комиссар и заместители военного комиссара","staff.jpg","Список действующего состава по должностям. Нажатие на ФИО открывает служебный профиль сотрудника."],
+ staff:["Руководящий состав","Командование Медицинской роты","staff.jpg","Список действующего состава по должностям. Нажатие на ФИО открывает служебный профиль сотрудника."],
  promotion:["Повышение","Ступени званий и рапорт на повышение","promotion.jpg","Подразделы: «Ступени» — требования и прогресс по всем званиям; «Рапорт на повышение» — оформление рапорта с доказательствами и калькулятором."],
  rating:["Топ сотрудников недели","Недельный рейтинг и результаты за всё время","rating.jpg","Здесь будет таблица: место, имя и фамилия, номер сотрудника, должность и баллы. Можно выбрать неделю или период «За всё время»."],
  profile:["Мой профиль","Личные данные и история повышений в звании","staff.jpg","Здесь будут Discord, имя и фамилия, статик, должность, дата вступления, звание, прогресс и история повышений."],
@@ -729,7 +729,7 @@ Object.entries(pages).forEach(([id,p]) => {
       <div class="rankItem"><span class="rankNum">6</span><div><b>Ст. прапорщик — Мл. лейтенант</b><small>450 баллов · аттестация для получения «Состава инструкторов» · стажёрам — тестирование и завершение стажировки</small><ul class="muted"><li>На выбор: 5 электронных заявлений или 1 экскурсия по части</li><li>Агитационная стойка на КПП-1 — 60 минут</li></ul></div></div>
       <div class="rankItem"><span class="rankNum">7</span><div><b>Мл. лейтенант — Лейтенант</b><small>500 баллов · 2 экскурсии по части · обработка 10 звонков от граждан · стажёрам — тестирование и завершение стажировки</small></div></div>
       <div class="rankItem"><span class="rankNum">8</span><div><b>Лейтенант — Ст. лейтенант</b><small>550 баллов · 3 экскурсии по части · обработка 15 звонков от граждан · 3 тренировки · стажёрам — тестирование и завершение стажировки</small></div></div>
-      <div class="rankItem"><span class="rankNum">9</span><div><b>Ст. лейтенант — Капитан</b><small>Требуется одобрение Комиссара или Заместителя комиссара</small><ul class="muted"><li>5 тренировок</li><li>3 успешно проведённые стажировки в ВК</li><li>5 экскурсий по части</li><li>Аттестация по ПОиП, ПГО, ОПС и правилам проведения наборов</li></ul></div></div>
+      <div class="rankItem"><span class="rankNum">9</span><div><b>Ст. лейтенант — Капитан</b><small>Требуется одобрение Командира МР или Зам Ком МР</small><ul class="muted"><li>5 тренировок</li><li>3 успешно проведённые стажировки в ВК</li><li>5 экскурсий по части</li><li>Аттестация по ПОиП, ПГО, ОПС и правилам проведения наборов</li></ul></div></div>
      </div>
     </div>
     <div class="rankNote">Указанные обязательные критерии не добавляют баллы. Порог баллов и обязательные действия проверяются раздельно. Для перехода на капитана отдельный балльный порог не указан.</div>
@@ -737,7 +737,7 @@ Object.entries(pages).forEach(([id,p]) => {
    </div>
    <div id="promoPoints" style="display:none">
     <div class="panel">
-     <h3>Начисление баллов Военного комиссариата</h3>
+     <h3>Начисление баллов Медицинской роты</h3>
      <p class="muted">Баллы начисляются за подтверждённые служебные действия. Количество выполнений учитывается отдельно; присяга рассчитывается за каждого военнослужащего.</p>
      <div style="overflow-x:auto"><table class="fakeTable"><thead><tr><th>Действие</th><th>Начисление</th></tr></thead><tbody>
       <tr data-action-id="16"><td>Организация ГМП (3 и более организаций, минимум по 5 сотрудников)</td><td>100</td></tr>
@@ -859,7 +859,7 @@ Object.entries(pages).forEach(([id,p]) => {
      <div class="panel formGrid">
       <label>Номер рапорта<input data-week-field="number" inputmode="numeric" value="1"></label>
       <label>Дата подачи<input data-week-field="date" type="date"></label>
-      <label class="reportFieldWide">Кому<input data-week-field="recipient" value="Военному комиссару"></label>
+      <label class="reportFieldWide">Кому<input data-week-field="recipient" value="Командиру МР"></label>
      </div>
      <div class="panel">
       <h3 class="reportSectionTitle">I. Общие сведения</h3>
@@ -923,7 +923,7 @@ Object.entries(pages).forEach(([id,p]) => {
      <button type="button" class="action secondary" data-bonus-week="-1">Прошлая неделя</button>
      <button type="button" class="action secondary" data-bonus-week="0">Текущая неделя</button></div>
     <label>Общий бюджет ВК<input name="budget" type="number" min="0" step="1" required></label>
-    <label>Премия комиссара<input name="own" type="number" min="0" step="1" value="0" required></label>
+    <label>Премия командира МР<input name="own" type="number" min="0" step="1" value="0" required></label>
     <button type="submit" class="action">Рассчитать</button>
    </form>
    <p class="muted">Без одобренного отчёта — 100 000. Меньше 200 баллов в одобренном отчёте — 250 000. Остаток делится поровну между набравшими 200 баллов и больше.</p>
@@ -1049,7 +1049,7 @@ const promotionCriteria = {
  "Младший лейтенант":["Набрать 450 баллов","На выбор: 5 электронных заявлений или 1 экскурсия по части","Пост «Агитационная стойка на КПП-1» — 60 минут","Аттестация для получения «Состава инструкторов»","Стажёрам: пройти тестирование и успешно завершить стажировку"],
  "Лейтенант":["Набрать 500 баллов","Провести 2 экскурсии по части","Обработать 10 звонков от граждан","Стажёрам: пройти тестирование и успешно завершить стажировку"],
  "Старший лейтенант":["Набрать 550 баллов","Провести 3 экскурсии по части","Обработать 15 звонков от граждан","Провести 3 тренировки","Стажёрам: пройти тестирование и успешно завершить стажировку"],
- "Капитан":["Провести 5 тренировок","Провести 3 успешные стажировки в ВК","Провести 5 экскурсий по части","Аттестация по ПОиП, ПГО, ОПС и правилам проведения наборов","Одобрение Комиссара или Заместителя комиссара"]
+ "Капитан":["Провести 5 тренировок","Провести 3 успешные стажировки в ВК","Провести 5 экскурсий по части","Аттестация по ПОиП, ПГО, ОПС и правилам проведения наборов","Одобрение Командира МР или Зам Ком МР"]
 };
 function reportEscape(value){return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
 function reportValue(key){const el=document.querySelector('[data-report-field="'+key+'"]');return el?el.value.trim():"";}
@@ -1124,8 +1124,8 @@ function reportCriterionState(criterion, total, threshold, actions){
 }
 
 function reportCertification(rank, name){
- const stamp = '<div class="portalReportSeal" aria-label="Игровая печать Военного Комиссариата">'+
-  '<span>ВОЕННЫЙ</span><span>КОМИССАРИАТ</span><strong aria-hidden="true"><img src="./logo-vk.png" alt="" class="portalLogoImage"></strong></div>';
+ const stamp = '<div class="portalReportSeal" aria-label="Игровая печать Медицинской роты">'+
+  '<span>ВОЕННЫЙ</span><span>КОМИССАРИАТ</span><strong aria-hidden="true"><span aria-hidden="true" style="font-size:32px;color:#20b89a;font-weight:900">✚</span></strong></div>';
  const autograph = name.trim() ? '<span class="portalReportAutograph" aria-label="Игровая подпись">'+reportEscape(name.trim())+'</span>' : '';
  return '<div class="reportSignature portalReportCertification">'+stamp+
   '<div class="portalReportSigner"><b>Рапорт составил:</b>'+autograph+
@@ -1179,9 +1179,9 @@ function refreshReport(){
  }).join("");
 
  doc.innerHTML =
-  '<header class="docCenter reportPaperHeader"><span class="reportPaperMark" aria-hidden="true"><img src="./logo-vk.png" alt="" class="portalLogoImage"></span>'+
+  '<header class="docCenter reportPaperHeader"><span class="reportPaperMark" aria-hidden="true"><span aria-hidden="true" style="font-size:32px;color:#20b89a;font-weight:900">✚</span></span>'+
   '<b>МИНИСТЕРСТВО ОБОРОНЫ РОССИЙСКОЙ ФЕДЕРАЦИИ<br>ВОЕННЫЙ КОМИССАРИАТ</b></header>'+
-  '<div class="reportRecipient"><b>Кому:</b> Военному комиссару<br><b>От:</b> '+field("currentRank")+' '+field("name")+'</div>'+
+  '<div class="reportRecipient"><b>Кому:</b> Командиру МР<br><b>От:</b> '+field("currentRank")+' '+field("name")+'</div>'+
   '<h2>РАПОРТ</h2><div class="reportSubtitle"><b>О присвоении очередного воинского звания</b><span class="reportDocumentNumber">№ '+field("number")+'</span></div>'+
   '<p class="reportProse">Докладываю Вам о результатах служебной деятельности за период службы в текущем воинском звании и прошу рассмотреть вопрос о присвоении мне очередного воинского звания.</p>'+
   '<p class="docSection">I. ОБЩИЕ СВЕДЕНИЯ</p><ol>'+
@@ -1503,7 +1503,7 @@ function refreshWeeklyReport(){
  const invalidPeriod = start.value && end.value && start.value > end.value;
  end.setCustomValidity(invalidPeriod ? "Конец периода должен быть не раньше начала." : "");
  weeklyDocument.innerHTML =
-  '<header class="docCenter reportPaperHeader"><span class="reportPaperMark" aria-hidden="true"><img src="./logo-vk.png" alt="" class="portalLogoImage"></span><b>МИНИСТЕРСТВО ОБОРОНЫ РОССИЙСКОЙ ФЕДЕРАЦИИ<br>ВОЕННЫЙ КОМИССАРИАТ</b></header>'+
+  '<header class="docCenter reportPaperHeader"><span class="reportPaperMark" aria-hidden="true"><span aria-hidden="true" style="font-size:32px;color:#20b89a;font-weight:900">✚</span></span><b>МИНИСТЕРСТВО ОБОРОНЫ РОССИЙСКОЙ ФЕДЕРАЦИИ<br>ВОЕННЫЙ КОМИССАРИАТ</b></header>'+
   '<div class="reportRecipient"><b>Кому:</b> '+field("recipient")+'<br><b>От:</b> '+field("rank")+' '+field("name")+'</div>'+
   '<h2>РАПОРТ</h2><div class="reportSubtitle"><b>О результатах служебной деятельности за отчётную неделю</b><span class="reportDocumentNumber">№ '+field("number")+'</span></div>'+
   '<p class="reportProse">Докладываю Вам о результатах выполнения служебных обязанностей и проведённых мероприятиях за установленный отчётный период.</p>'+
@@ -1587,16 +1587,16 @@ const assignments = document.getElementById("portalAssignments");
 const accountControls = document.getElementById("portalAccountControls");
 const departmentRoles = {"deputy_head_ok":"Зам.Нач.ОК","deputy_head_op":"Зам.Нач.ОП","head_ok":"Нач.ОК","head_op":"Нач.ОП"};
 const roles = {
- employee:"Военнослужащий военного комиссариата",
+ employee:"Сотрудник МР",
  ...departmentRoles,
  senior_staff:"Старший состав",
- deputy:"ЗВК",
- commissioner:"Комиссар",
+ deputy:"Зам Ком МР",
+ commissioner:"Командир МР",
  deputy_chief_of_staff:"Заместитель начальника штаба",
  chief_of_staff:"Начальник штаба"
 };
 const roleOrder = Object.keys(roles);
-const staffCommandRoles = ["commissioner","deputy_chief_of_staff","chief_of_staff"];
+const staffCommandRoles = ["commissioner","deputy","deputy_chief_of_staff","chief_of_staff"];
 const roleLevel = (role) => staffCommandRoles.includes(role) ? roleOrder.indexOf(staffCommandRoles[0]) : roleOrder.indexOf(role);
 const redirectTo = "https://vkvsrfpatriki.github.io/med-rota/registration-preview/";
 const portalHome = "https://vkvsrfpatriki.github.io/med-rota/";
@@ -1801,7 +1801,7 @@ async function loadStaffLeadership(){
   target.textContent = "Не удалось загрузить состав руководства.";
   return;
  }
- for (const role of ["chief_of_staff","deputy_chief_of_staff","commissioner"]) {
+ for (const role of ["chief_of_staff","deputy_chief_of_staff","commissioner","deputy"]) {
   const names = data.filter((person) => person.staff_role === role).map((person) => person.display_name);
   for (const name of names.length ? names : ["Не назначен"]) {
    const card = document.createElement("article");
@@ -3645,7 +3645,7 @@ async function calculateBonuses(event){
  const own = bonusForm.elements.own.valueAsNumber;
  bonusResults.replaceChildren();
  if (!Number.isSafeInteger(budget) || !Number.isSafeInteger(own) || own < 0 || own > budget) {
-  bonusStatus.textContent = "Проверь бюджет и премию комиссара.";
+  bonusStatus.textContent = "Проверь бюджет и премию командира МР.";
   return;
  }
  if (!week) return;
@@ -3666,7 +3666,7 @@ async function calculateBonuses(event){
   if (error) throw error;
   const commissioner = directory.data?.find((person) => person.staff_role === "commissioner");
   if (own > 0 && !commissioner) {
-   bonusStatus.textContent = "Не удалось загрузить профиль комиссара для ведомости.";
+   bonusStatus.textContent = "Не удалось загрузить профиль командира МР для ведомости.";
    return;
   }
   if (data.some((item) => item.submitted && item.points == null)) {
@@ -3691,7 +3691,7 @@ async function calculateBonuses(event){
    ["Отчёты одобрены",submitted+" из "+data.length],["Набрали 200 и больше",eligible],
    ["Фиксированные премии",formatBonus(fixed)],["Доля за 200 и больше",
     eligible ? formatBonus(Math.floor(shared/eligible))+(shared%eligible ? "–"+formatBonus(Math.ceil(shared/eligible)) : "") : "—"],
-   ["Комиссару",formatBonus(own)],["Нераспределённый остаток",formatBonus(result.unused)]
+   ["Командиру МР",formatBonus(own)],["Нераспределённый остаток",formatBonus(result.unused)]
   ];
   const metrics = document.createElement("div");
   metrics.className = "bonusMetrics";
