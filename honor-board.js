@@ -1,16 +1,15 @@
 // The displayed image and the download use a single PNG.
 const categories = {
- overall:["Сотрудник недели","Баллы","балл","балла","баллов"],
- recruitment:["Лучший по призывам","Призывы","призыв","призыва","призывов"],
- instruction:["Лекции и экзамены","Лекции и экзамены","занятие","занятия","занятий"],
- excursions:["Лучший по экскурсиям","Экскурсии","экскурсия","экскурсии","экскурсий"],
- academy_reviews:["Проверка отчётов ВА","Проверка отчётов ВА","проверка","проверки","проверок"]
+ overall:["Сотрудник недели","Общий рейтинг","балл","балла","баллов"],
+ pmp:["Лучший по ПМП","Лучший по ПМП","оказание ПМП","оказания ПМП","оказаний ПМП"],
+ vvk:["Лучший по ВВК","Лучший по ВВК","проведение ВВК","проведения ВВК","проведений ВВК"],
+ recruitment:["Лучший по призывам","Лучший по призывам","призыв","призыва","призывов"]
 };
 const accents=["#ffdb8d","#90e5c4","#a2cafa","#cbb4ff","#ffb285"];
 const paths=[
  "M7 3H17V9A5 5 0 0 1 7 9Z M7 5H3Q3 12 8 12M17 5H21Q21 12 16 12M12 14V20M7 21H17",
  "M16 21V19Q16 15 12 15H6Q2 15 2 19V21M13 7A4 4 0 1 1 5 7A4 4 0 1 1 13 7M16 10H23M19.5 6.5V13.5",
- "M2 9L12 4L22 9L12 14ZM6 11V17Q12 21 18 17V11M22 9V16",
+ "M9 3H15V9H21V15H15V21H9V15H3V9H9Z",
  "M22 12A10 10 0 1 1 2 12A10 10 0 1 1 22 12M16 8L10 10L8 16L14 14Z",
  "M9 4H5V22H19V4H15M9 2H15V6H9ZM8 14L11 17L16 11"
 ];
@@ -123,7 +122,7 @@ async function drawBoard(title,period,rows,images,overview){
   box(22,y,716,h,28,fill,c+"60");
   if(overview){
    ctx.save();ctx.translate(53,y+21);ctx.scale(1.5,1.5);ctx.lineJoin="round";ctx.lineCap="round";
-   ctx.strokeStyle=c;ctx.lineWidth=1.8;ctx.stroke(new Path2D(paths[icon]));ctx.restore();
+   ctx.strokeStyle=c;ctx.lineWidth=1.8;ctx.stroke(new Path2D(paths[[0,2,4,1][icon]]));ctx.restore();
    txt(categories[r.id][0],105,y+40,30,c,700,592);
   }
   if(!r.name){txt("Пока нет результатов",54,y+(overview?86:60),27,muted,450);return}

@@ -941,16 +941,15 @@ const pages = {
 const staffTopMarkup = `
  <section class="panel staffSection">
   <h2>Доска почёта</h2>
-  <p class="muted">Лучшие за неделю в пяти номинациях. Выбери категорию, чтобы увидеть все результаты.</p>
+  <p class="muted">Лучшие за неделю: общий рейтинг, ПМП, ВВК и призывы. Выбери категорию, чтобы увидеть все результаты.</p>
   <div class="weeklyTopCategories" role="group" aria-label="Категории доски почёта">
    <button class="action secondary" type="button" data-top-category="honors" aria-pressed="true">Все номинации</button>
    <button class="action secondary" type="button" data-top-category="overall" aria-pressed="false">Общий рейтинг</button>
+   <button class="action secondary" type="button" data-top-category="pmp" aria-pressed="false">Лучший по ПМП</button>
+   <button class="action secondary" type="button" data-top-category="vvk" aria-pressed="false">Лучший по ВВК</button>
    <button class="action secondary" type="button" data-top-category="recruitment" aria-pressed="false">Лучший по призывам</button>
-   <button class="action secondary" type="button" data-top-category="instruction" aria-pressed="false">Лучший по лекциям и экзаменам</button>
-   <button class="action secondary" type="button" data-top-category="excursions" aria-pressed="false">Лучший по экскурсиям</button>
-   <button class="action secondary" type="button" data-top-category="academy_reviews" aria-pressed="false">Лучший по проверке отчётов ВА</button>
   </div>
-  <select class="vkTopMobileCategory" aria-label="Категория рейтинга" onchange="this.previousElementSibling.querySelector('[data-top-category='+this.value+']').click()"><option value="honors">Все номинации</option><option value="overall">Общий рейтинг</option><option value="recruitment">Лучший по призывам</option><option value="instruction">Лучший по лекциям и экзаменам</option><option value="excursions">Лучший по экскурсиям</option><option value="academy_reviews">Лучший по проверке отчётов ВА</option></select>
+  <select class="vkTopMobileCategory" aria-label="Категория рейтинга" onchange="this.previousElementSibling.querySelector('[data-top-category='+this.value+']').click()"><option value="honors">Все номинации</option><option value="overall">Общий рейтинг</option><option value="pmp">Лучший по ПМП</option><option value="vvk">Лучший по ВВК</option><option value="recruitment">Лучший по призывам</option></select>
   <div class="weeklyTopFilters">
    <button class="action weeklyTopWeek selected" type="button" data-top-offset="0" aria-pressed="true">Текущая неделя</button>
    <button class="action secondary weeklyTopWeek" type="button" data-top-offset="-1" aria-pressed="false">Прошлая неделя</button>
