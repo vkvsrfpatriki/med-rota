@@ -79,7 +79,8 @@ export function calculatePayroll(people,cfg,catalog,fund,adjustments,week) {
   const manualItems=Array.isArray(person.manualItems)?person.manualItems:[];
   const reportItems=reportEligible&&Array.isArray(person.reportItems)?person.reportItems.map((item,index)=>({...item,count:person.reportReview?.[index]?.count??item.count})):[];
   const items=person.combined?manualItems.concat(reportItems):(Array.isArray(person.items)?person.items:[]);
-  const eligible = !!salary && (person.combined ? manualItems.some(item=>item.count>0)||reportEligible : person.manual ? person.items?.some(item => item.count > 0) : reportEligible);
+  // An approved report submitted by the deadline is required for every payout.
+  const eligible = !!salary && reportEligible;
   let actions = 0;
   let actionPay = 0;
   const counts = new Map();
@@ -100,7 +101,7 @@ export function calculatePayroll(people,cfg,catalog,fund,adjustments,week) {
   return {person,role,late,eligible,points,level,counts,actions,actionPay,deduction,fixed,base:fixed+actionPay-deduction,
    requestedAward:eligible && extra.award >= cfg.awardMin ? Math.min(extra.award,cfg.awardMax) : 0,
    requestedSenior:eligible && role === 'senior_staff' ? Math.min(extra.senior,cfg.seniorMax) : 0,
-   cap:salary?.cap || 0,budget:extra.budget,individual:extra.individual || 0,participates:extra.participates !== false};
+   cap:salary?.cap || 0,budget:eligible ? extra.budget : 0,individual:eligible ? extra.individual || 0 : 0,participates:extra.participates !== false};
  });
  // Preserve historical calculation before the new points-based week.
  if(week < '2026-11-30'){
@@ -381,7 +382,7 @@ export function setupPayroll({rpc, allowed, currentWeek, period, catalogFor, ref
  const individualPanel = node('details');
  individualPanel.open = true;
  individualPanel.append(node('summary','Индивидуальные премии из общего фонда'));
- individualPanel.append(node('p','Суммы резервируются до распределения остатка. Снятая галочка исключает только долю остатка; индивидуальные выплаты сохраняются.','muted'));
+ individualPanel.append(node('p','Премия доступна после одобрения отчёта, сданного в срок. Ручной учёт без одобренного отчёта не даёт выплат. Индивидуальные суммы резервируются до распределения остатка.','muted'));
  const individualRows = node('div');
  individualPanel.append(individualRows);
   const save = node('button','Сохранить фонд и выплаты','action');
@@ -461,7 +462,9 @@ export function setupPayroll({rpc, allowed, currentWeek, period, catalogFor, ref
     name.style.cssText='text-align:left;padding:0;border:0;background:transparent;color:inherit;font-weight:700;white-space:normal';
     const earned=p.combined?Number(p.manualPoints||0)+Number(p.reportPoints||0):row.points;
     person.append(name,node('small','Статик: '+(p.static||'—')+' · Зачтено: '+earned+' балл.'));
-    if(earned!==row.points)person.append(node('small','К расчёту премии: '+row.points+' балл. · Одобренный отчёт сдан после срока','muted'));
+    if(!p.approvedId)person.append(node('small','Премия недоступна: нет одобренного еженедельного отчёта.','muted'));
+    else if(!row.eligible)person.append(node('small','Премия недоступна: одобренный отчёт сдан после срока.','muted'));
+    else if(earned!==row.points)person.append(node('small','К расчёту премии: '+row.points+' балл.','muted'));
     person.append(node('small','Отчёт: '+(statuses[p.status]||'Не сдали')+(row.late?' · После срока':''),'muted'));
     if(row.penalty)person.append(node('small','Штраф '+row.penalty+'% · −'+format(row.penaltyAmount)+' ₽','muted'));
     line.append(person,node('b',format(row.total)+' ₽'));

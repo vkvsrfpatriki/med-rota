@@ -833,7 +833,7 @@ body>.portalGate.portalPhotoLogin,body>.portalLoading{flex:1;min-height:0}
 <div id="weeklyAdministration" class="navLeadership" hidden>
  <div class="navtitle">Для руководства</div>
 <button id="portalOpenPayroll" type="button" data-page="portalPayroll"><span class="ico">₽</span>Премии</button>
-<button id="vkHQOpen" type="button" data-page="vkHQ"><span class="ico">▦</span>Управление медицинскую ротуом</button>
+<button id="vkHQOpen" type="button" data-page="vkHQ"><span class="ico">▦</span>Управление медицинской ротой</button>
 <button id="portalOpenRules" type="button" data-page="portalRules"><span class="ico">≡</span>Критерии и баллы</button>
 <button id="portalOpenLeadership" type="button" data-page="portalLeadership"><span class="ico">♟</span>Роли и доступ</button>
  
@@ -849,7 +849,7 @@ body>.portalGate.portalPhotoLogin,body>.portalLoading{flex:1;min-height:0}
 <div class="row portalSession">
  <span id="portalSessionStatus" role="status"></span>
 </div>
-<section id="vkHQ" class="page panel" hidden><div class="vkProfileTop"><span>ШТАБ / ОПЕРАТИВНАЯ СВОДКА</span><select id="vkHQPeriod"><option value="0">Текущая неделя</option><option value="-1" selected>Прошлая неделя</option></select></div><h2>Управление медицинскую ротуом</h2><div class="row vkStaffTabs" role="group" aria-label="Подразделы"><button type="button" class="action" data-hq-tab="dashboard" aria-pressed="true">Панель управления</button><button type="button" class="action secondary" data-hq-tab="inactive" aria-pressed="false">Контроль неактива</button><button type="button" class="action secondary" data-hq-tab="compare" aria-pressed="false">Сравнение недель</button></div><p id="vkHQStatus" role="status"></p><div id="vkHQDashboard"><div id="vkHQMetrics" class="vkHQGrid"></div><div class="vkProfileColumns"><div class="vkProfileGroup"><h4>Требует внимания</h4><div id="vkHQAttention"></div></div><div class="vkProfileGroup"><h4>Сотрудники ниже нормы</h4><div id="vkHQBelow"></div></div></div><h3>Быстрый доступ</h3><div class="row"><button class="action secondary" onclick="document.getElementById('vkRosterOpen').click()">Личный состав</button><button class="action secondary" onclick="document.getElementById('portalOpenPayroll').click()">Премирование</button></div></div><div id="vkHQInactive" hidden><p>Отпуск исключается из списка неактива. До окончания недели отсутствие отчёта не считается просрочкой.</p><div id="vkHQInactiveRows"></div></div><div id="vkHQCompare" hidden><p>Выбранная неделя и предыдущая. Сравнение по текущему личному составу.</p><div id="vkHQCompareRows"></div></div></section>
+<section id="vkHQ" class="page panel" hidden><div class="vkProfileTop"><span>ШТАБ / ОПЕРАТИВНАЯ СВОДКА</span><select id="vkHQPeriod"><option value="0">Текущая неделя</option><option value="-1" selected>Прошлая неделя</option></select></div><h2>Управление медицинской ротой</h2><div class="row vkStaffTabs" role="group" aria-label="Подразделы"><button type="button" class="action" data-hq-tab="dashboard" aria-pressed="true">Панель управления</button><button type="button" class="action secondary" data-hq-tab="inactive" aria-pressed="false">Контроль неактива</button><button type="button" class="action secondary" data-hq-tab="compare" aria-pressed="false">Сравнение недель</button></div><p id="vkHQStatus" role="status"></p><div id="vkHQDashboard"><div id="vkHQMetrics" class="vkHQGrid"></div><div class="vkProfileColumns"><div class="vkProfileGroup"><h4>Требует внимания</h4><div id="vkHQAttention"></div></div><div class="vkProfileGroup"><h4>Сотрудники ниже нормы</h4><div id="vkHQBelow"></div></div></div><h3>Быстрый доступ</h3><div class="row"><button class="action secondary" onclick="document.getElementById('vkRosterOpen').click()">Личный состав</button><button class="action secondary" onclick="document.getElementById('portalOpenPayroll').click()">Премирование</button></div></div><div id="vkHQInactive" hidden><p>Отпуск исключается из списка неактива. До окончания недели отсутствие отчёта не считается просрочкой.</p><div id="vkHQInactiveRows"></div></div><div id="vkHQCompare" hidden><p>Выбранная неделя и предыдущая. Сравнение по текущему личному составу.</p><div id="vkHQCompareRows"></div></div></section>
 <section id="portalReportsQueue" class="page panel portalReportQueue" hidden>
  <div class="row"><h2>Проверка еженедельных отчётов</h2><button data-close-queue class="action secondary" type="button">К отчётам за неделю</button></div>
  <div class="row" role="group" aria-label="Еженедельные отчёты">
@@ -4023,7 +4023,7 @@ async function init(){
  try {
   document.getElementById('portalLoadingText').textContent='Загружаем файлы портала…';
   const [payrollModule,{createClient}]=await portalWithTimeout(Promise.all([
-   import('./weekly-payroll.js?v=23'),
+   import('./weekly-payroll.js?v=medical-approved-1'),
    import('./vendor/supabase-2.119.2.js').catch(()=>import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm'))
   ]),20000,'Файлы портала не загрузились за 20 секунд. Нажмите «Повторить».');
   ({setupPayroll,renderItemReview}=payrollModule);
