@@ -20,7 +20,7 @@ button{font:inherit;color:inherit;cursor:pointer}.shell{min-height:100vh;backgro
 .nav button:hover,.nav button.active{background:linear-gradient(90deg,#2c5735,#1b3322);color:white}.nav button.nav-hidden,.nav button[hidden]{display:none!important}.nav .ico{width:22px;text-align:center;color:#c9d6c6;font-size:17px}
 .asidefoot{margin:24px 5px 0;padding:13px;border:1px solid var(--line);border-radius:12px;color:var(--muted);font-size:12px}
 main{padding:24px;max-width:1600px;width:100%;margin:auto}
-.hero{min-height:220px;border-radius:18px;overflow:hidden;position:relative;background:linear-gradient(90deg,#07110cf2 0%,#0a160dc9 48%,#0b150c33 100%),url('staff.jpg') center 46%/cover;border:1px solid #354c38;display:flex;align-items:center;padding:32px;margin-bottom:20px}
+.hero{min-height:220px;border-radius:18px;overflow:hidden;position:relative;background:linear-gradient(90deg,#07110cf2 0%,#0a160dc9 48%,#0b150c33 100%),url('assets/medical/personnel.webp') center 46%/cover;border:1px solid #354c38;display:flex;align-items:center;padding:32px;margin-bottom:20px}
 .hero h2{font-size:clamp(26px,3vw,40px);line-height:1.12;margin:0 0 12px;max-width:570px}.hero p{color:#d2ded2;margin:0}.hero .tag{color:var(--gold);font-size:12px;letter-spacing:2px;text-transform:uppercase;margin-bottom:12px}
 .heroStats{margin-left:auto;display:flex;gap:10px;align-self:flex-end}.stat{background:#08110dc9;border:1px solid #536a51;border-radius:12px;padding:13px 16px;min-width:120px}.stat b{display:block;font-size:21px}.stat span{font-size:12px;color:var(--muted)}
 .homeWeeklyButton{font:inherit;color:inherit;text-align:left}
@@ -208,7 +208,7 @@ main{padding:24px;max-width:1600px;width:100%;margin:auto}
 .portalPdfDanger{color:#ffd4cf;border-color:#984f47}
 .reportPdfStage{position:absolute!important;left:-100000px;top:0;display:block!important;pointer-events:none}
 @media(max-width:700px){.hero{flex-wrap:wrap;gap:12px}.heroStats{display:flex;flex-wrap:wrap;margin-left:0}.heroStats .stat{min-width:0}}
- .portalGate.portalPhotoLogin{max-width:none;min-height:100vh;min-height:100svh;margin:0;padding:24px;display:grid;place-items:center;border:0;border-radius:0;background:#091225 linear-gradient(180deg,#06102180,#060d1bcf);background-image:linear-gradient(90deg,#061021d9 0%,#061021a8 42%,#060d1b55 100%),url("./login-welcome.jpg");background-position:center;background-size:cover}
+ .portalGate.portalPhotoLogin{max-width:none;min-height:100vh;min-height:100svh;margin:0;padding:24px;display:grid;place-items:center;border:0;border-radius:0;background:#091225 linear-gradient(180deg,#06102180,#060d1bcf);background-image:linear-gradient(90deg,#061021d9 0%,#061021a8 42%,#060d1b55 100%),url("./assets/medical/personnel.webp");background-position:center;background-size:cover}
 .portalGate.portalPhotoLogin[hidden]{display:none!important}
 .portalLoginCard{width:min(100%,430px);padding:34px 30px 30px;text-align:center;background:#101a33f5;color:#f7f9ff;border:1px solid #8297c12b;border-radius:20px;box-shadow:0 24px 64px #0007}
 .portalLoginEmblem{display:block;color:#f6c85a;font-size:37px;line-height:1;margin-bottom:14px}
@@ -652,21 +652,20 @@ body>.portalGate.portalPhotoLogin,body>.portalLoading{flex:1;min-height:0}
 
 /* Section scenery is decorative; document and board exports keep their own surfaces. */
 @media screen {
- main .page{--section-image:url('documents.jpg');--section-position:50% 45%}
- #vkRoster{--section-image:url('staff.jpg');--section-position:50% 38%}
- #vkManualWork{--section-image:url('notifications.jpg')}
- #vkSummary{--section-image:url('archive.jpg')}
- #reports{--section-image:url('reports.jpg')}
- #rating{--section-image:url('rating.jpg');--section-position:50% 32%}
- #portalPayroll{--section-image:url('bonuses.jpg')}
- #vkHQ{--section-image:url('documents.jpg')}
- #portalLeadership{--section-image:url('promotion.jpg')}
- #portalRules{--section-image:url('training.jpg')}
- #vkMemo{--section-image:url('training.jpg');--section-position:50% 65%}
- #portalReportsQueue{--section-image:url('reports.jpg');--section-position:50% 65%}
- #portalPromotionQueue{--section-image:url('promotion.jpg')}
- #profile,#manualStaffProfile,#vkStaffProfile{--section-image:url('staff.jpg');--section-position:50% 60%}
- #notifications{--section-image:url('notifications.jpg')}
+ main .page{--section-image:url('assets/medical/reports.webp');--section-position:50% 45%}
+ #vkRoster{--section-image:url('assets/medical/personnel.webp');--section-position:50% 38%}
+ #vkManualWork{--section-image:url('assets/medical/reports.webp')}
+ #vkSummary{--section-image:url('assets/medical/reports.webp')}
+ #reports{--section-image:url('assets/medical/reports.webp')}
+ #rating{--section-image:url('assets/medical/honors.webp');--section-position:50% 40%}
+ #portalPayroll{--section-image:url('assets/medical/supplies.webp')}
+ #vkHQ{--section-image:url('assets/medical/reports.webp')}
+ #portalLeadership{--section-image:url('assets/medical/honors.webp')}
+ #portalRules{--section-image:url('assets/medical/training.webp')}
+ #portalReportsQueue{--section-image:url('assets/medical/reports.webp');--section-position:50% 45%}
+ #portalPromotionQueue{--section-image:url('assets/medical/honors.webp')}
+ #profile,#manualStaffProfile,#vkStaffProfile{--section-image:url('assets/medical/personnel.webp');--section-position:50% 60%}
+ #notifications{--section-image:url('assets/medical/reports.webp')}
  main .page.active{
   border:1px solid #35464a;border-radius:18px;
   padding:clamp(16px,2.4vw,25px);
@@ -704,18 +703,18 @@ body>.portalGate.portalPhotoLogin,body>.portalLoading{flex:1;min-height:0}
 @media print{.weeklyProgress{display:none!important}}
 /* Desktop-only panorama; the existing mobile scenery is unchanged. */
 @media screen and (min-width:1051px){
- main .page{--section-image:url('work-desktop.webp');--section-position:50% 48%}
- #vkRoster{--section-image:url('staff-desktop.webp');--section-position:50% 48%}
- #vkManualWork{--section-image:url('work-desktop.webp')}
- #vkSummary,#vkHQ{--section-image:url('summary-desktop.webp')}
- #reports{--section-image:url('work-desktop.webp')}
- #rating{--section-image:url('honor-desktop.webp')}
- #portalPayroll{--section-image:url('finance-desktop.webp')}
- #portalLeadership{--section-image:url('summary-desktop.webp')}
- #portalRules,#vkMemo,#training{--section-image:url('training-desktop.webp')}
- #portalReportsQueue,#portalPromotionQueue,#archive{--section-image:url('review-desktop.webp')}
- #profile,#manualStaffProfile,#vkStaffProfile,#staff{--section-image:url('staff-desktop.webp')}
- #notifications{--section-image:url('work-desktop.webp')}
+ main .page{--section-image:url('assets/medical/training.webp');--section-position:50% 48%}
+ #vkRoster{--section-image:url('assets/medical/personnel.webp');--section-position:50% 24%}
+ #vkManualWork{--section-image:url('assets/medical/training.webp')}
+ #vkSummary,#vkHQ{--section-image:url('assets/medical/briefing.webp')}
+ #reports{--section-image:url('assets/medical/reports.webp')}
+ #rating{--section-image:url('assets/medical/honors.webp')}
+ #portalPayroll{--section-image:url('assets/medical/supplies.webp')}
+ #portalLeadership{--section-image:url('assets/medical/briefing.webp')}
+ #portalRules,#training{--section-image:url('assets/medical/training.webp')}
+ #portalReportsQueue,#portalPromotionQueue,#archive{--section-image:url('assets/medical/reports.webp')}
+ #profile,#manualStaffProfile,#vkStaffProfile,#staff{--section-image:url('assets/medical/personnel.webp')}
+ #notifications{--section-image:url('assets/medical/training.webp')}
  main .page.active{
   background-image:linear-gradient(180deg,rgba(9,20,25,.22),rgba(14,25,31,.91) 430px,#111c20 800px),var(--section-image);
   background-size:100% 100%,100% auto;
@@ -723,11 +722,11 @@ body>.portalGate.portalPhotoLogin,body>.portalLoading{flex:1;min-height:0}
  main .page.active::before{
   height:clamp(190px,19vw,300px);
   background-image:linear-gradient(90deg,rgba(8,18,22,.20),rgba(8,18,22,.05)),var(--section-image);
-  background-position:center,50% 48%;
+  background-position:center,var(--section-position);
  }
  #vkRoster .manualPersonCard{background:rgba(27,39,52,.97)}
  #portalGate.portalPhotoLogin{
-  background-image:linear-gradient(90deg,#061021d9 0%,#061021a8 42%,#060d1b55 100%),url('staff-desktop.webp');
+  background-image:linear-gradient(90deg,#061021d9 0%,#061021a8 42%,#060d1b55 100%),url('assets/medical/personnel.webp');
   background-position:center;background-size:cover;
  }
 }
@@ -830,7 +829,6 @@ body>.portalGate.portalPhotoLogin,body>.portalLoading{flex:1;min-height:0}
  
  
 </div>
-<button type="button" data-page="vkMemo"><span class="ico">▣</span>ПАМЯТКА</button>
 </nav></aside>
 <main>
 <div class="row portalSession">
@@ -925,25 +923,19 @@ body>.portalGate.portalPhotoLogin,body>.portalLoading{flex:1;min-height:0}
  <p id="payrollStatus" role="status"></p><div id="payrollWorkspace"></div>
 </section>
 <div id="otherPages"></div>
-<section id="vkMemo" class="page panel">
-<style>#vkMemo .memoCard{max-width:760px;padding:clamp(16px,3vw,28px);background:var(--panel2);border:1px solid var(--line);border-radius:14px;margin-top:16px}#vkMemo summary{cursor:pointer;font-weight:700;font-size:18px;color:var(--text)}#vkMemo label{display:grid;gap:8px;margin:22px 0 16px;color:var(--muted)}#vkMemo select{width:100%;padding:12px;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:8px;font:inherit}#vkMemo .memoResult{padding:18px;border:1px solid var(--line);border-radius:10px;background:var(--bg);display:grid;gap:8px}#vkMemo .memoResult strong{font-size:clamp(20px,4vw,28px);color:var(--gold)}#vkMemo .memoCaption{font-size:12px;color:var(--muted)}</style>
-<h2>ПАМЯТКА</h2><p class="muted">Справочная информация для сотрудников медицинской роты</p>
-<details class="memoCard" open><summary>Переводы в ВСРФ</summary><label for="memoOrigin">Из какого ведомства переводится военнослужащий?
-<select id="memoOrigin"><option value="">Выберите ведомство</option><option value="МВД">Министерство внутренних дел</option><option value="МЮ">Министерство юстиции</option><option value="ФСБ">Федеральная служба безопасности</option><option value="ФСО">Федеральная служба охраны</option></select></label>
-<div class="memoResult" aria-live="polite"><span class="memoCaption">УСЛОВИЯ ПЕРЕВОДА В ВСРФ</span><span id="memoRoute">Выберите ведомство</span><strong id="memoCondition">—</strong></div></details></section>
 </main></div></div>
 <footer class="footer portalDisclaimer"><p>Настоящий сайт является неофициальным фанатским ресурсом игрового проекта RMRP и создан исключительно в развлекательных целях для ролевой игры. Сайт не имеет отношения к Медицинской роте Министерства обороны Российской Федерации и иным государственным органам Российской Федерации и не является официальным источником информации. Все названия, звания, документы и события вымышлены в рамках игры; возможные совпадения случайны.</p></footer>
 <script>
 const pages = {
- reports:["Отчёты","Еженедельный отчёт и история отправок","reports.jpg","Здесь будет двухпанельный редактор: форма слева и автоматически формируемый официальный документ справа. Доступны PDF и PNG."],
- training:["Обучение","Лекции для стажёров","training.jpg"],
- staff:["Руководящий состав","Командир МР и заместители командира медицинской роты","staff.jpg","Список действующего состава по должностям. Нажатие на ФИО открывает служебный профиль сотрудника."],
- promotion:["Повышение","Ступени званий и рапорт на повышение","promotion.jpg","Подразделы: «Ступени» — требования и прогресс по всем званиям; «Рапорт на повышение» — оформление рапорта с доказательствами и калькулятором."],
- rating:["Доска почёта","Недельный рейтинг и результаты за всё время","rating.jpg","Здесь будет таблица: место, имя и фамилия, номер сотрудника, должность и баллы. Можно выбрать неделю или период «За всё время»."],
- profile:["Мой профиль","Личные данные и история повышений в звании","staff.jpg","Здесь будут Discord, имя и фамилия, статик, должность, дата вступления, звание, прогресс и история повышений."],
- bonuses:["Премии","Расчёт и история премиальных выплат","bonuses.jpg","Здесь будут сумма бюджета, параметры расчёта и персональная премия."],
- archive:["Архив","Архив сотрудников, отчётов и кадровой истории","archive.jpg","Здесь будут архивные записи с поиском и разграничением доступа."],
- notifications:["Уведомления","Объявления и личные служебные уведомления","notifications.jpg","Здесь будет единый центр уведомлений, статусы прочтения и объявления."]
+ reports:["Отчёты","Еженедельный отчёт и история отправок","assets/medical/reports.webp","Здесь будет двухпанельный редактор: форма слева и автоматически формируемый официальный документ справа. Доступны PDF и PNG."],
+ training:["Обучение","Лекции для стажёров","assets/medical/training.webp"],
+ staff:["Руководящий состав","Командир МР и заместители командира медицинской роты","assets/medical/personnel.webp","Список действующего состава по должностям. Нажатие на ФИО открывает служебный профиль сотрудника."],
+ promotion:["Повышение","Ступени званий и рапорт на повышение","assets/medical/honors.webp","Подразделы: «Ступени» — требования и прогресс по всем званиям; «Рапорт на повышение» — оформление рапорта с доказательствами и калькулятором."],
+ rating:["Доска почёта","Недельный рейтинг и результаты за всё время","assets/medical/honors.webp","Здесь будет таблица: место, имя и фамилия, номер сотрудника, должность и баллы. Можно выбрать неделю или период «За всё время»."],
+ profile:["Мой профиль","Личные данные и история повышений в звании","assets/medical/personnel.webp","Здесь будут Discord, имя и фамилия, статик, должность, дата вступления, звание, прогресс и история повышений."],
+ bonuses:["Премии","Расчёт и история премиальных выплат","assets/medical/supplies.webp","Здесь будут сумма бюджета, параметры расчёта и персональная премия."],
+ archive:["Архив","Архив сотрудников, отчётов и кадровой истории","assets/medical/reports.webp","Здесь будут архивные записи с поиском и разграничением доступа."],
+ notifications:["Уведомления","Объявления и личные служебные уведомления","assets/medical/reports.webp","Здесь будет единый центр уведомлений, статусы прочтения и объявления."]
 };
 
 const staffTopMarkup = `
@@ -1056,7 +1048,7 @@ Object.entries(pages).forEach(([id,p]) => {
   </div>`;
  if (id === "promotion") {
   section.innerHTML = `
-   <div class="pagehero"><img loading="lazy" decoding="async" src="promotion.jpg" alt=""><div class="pageheroText"><h2>Повышение</h2><p>Ступени званий, требования и система баллов</p></div></div>
+   <div class="pagehero"><img loading="lazy" decoding="async" src="assets/medical/honors.webp" alt=""><div class="pageheroText"><h2>Повышение</h2><p>Ступени званий, требования и система баллов</p></div></div>
    <div class="subnav">
     <button type="button" class="active" data-promo-tab="steps">Ступени и требования</button>
     <button type="button" data-promo-tab="points">Система баллов</button>
@@ -1350,7 +1342,7 @@ Object.entries(pages).forEach(([id,p]) => {
  } else if (id === "rating") {
   section.innerHTML = staffTopMarkup;
  } else if (id === "staff") {
-  section.innerHTML = `<div class="pagehero"><img loading="lazy" decoding="async" src="staff.jpg" alt=""><div class="pageheroText"><h2>${p[0]}</h2><p>${p[1]}</p></div></div>` + staffMarkup;
+  section.innerHTML = `<div class="pagehero"><img loading="lazy" decoding="async" src="assets/medical/personnel.webp" alt=""><div class="pageheroText"><h2>${p[0]}</h2><p>${p[1]}</p></div></div>` + staffMarkup;
  } else if (id === "profile") {
   section.innerHTML = profileMarkup;
  } else {
@@ -1372,7 +1364,7 @@ Object.entries(pages).forEach(([id,p]) => {
  }
  host.appendChild(section);
 });
-const portalPages = new Set(["reports","rating","profile","notifications","portalReportsQueue","portalLeadership","portalRules","portalPayroll","vkRoster","vkStaffProfile","vkHQ","vkManualWork","manualStaffProfile","vkSummary","vkMemo"]);
+const portalPages = new Set(["reports","rating","profile","notifications","portalReportsQueue","portalLeadership","portalRules","portalPayroll","vkRoster","vkStaffProfile","vkHQ","vkManualWork","manualStaffProfile","vkSummary"]);
 function go(id) {
  const manualNav=document.getElementById("vkRosterOpen");
  const leadershipPages = new Set(["vkRoster","vkStaffProfile","vkHQ","vkManualWork","manualStaffProfile","vkSummary","portalReportsQueue","portalLeadership","portalRules","portalPayroll"]);
@@ -1402,7 +1394,6 @@ function go(id) {
  window.scrollTo({top:0, behavior:"smooth"});
 }
 window.go = go;
-document.getElementById("memoOrigin").addEventListener("change",function(){const origin=this.value;const conditions={"МВД":"По военному билету","МЮ":"По военному билету","ФСБ":"−2 звания","ФСО":"−2 звания"};document.getElementById("memoRoute").textContent=origin?this.selectedOptions[0].textContent+" → ВСРФ":"Выберите ведомство";document.getElementById("memoCondition").textContent=conditions[origin]||"—";});
 document.addEventListener("click", event => {
  const promoTab = event.target.closest("[data-promo-tab]");
  if (promoTab) {
