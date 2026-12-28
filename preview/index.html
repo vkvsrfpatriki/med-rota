@@ -730,6 +730,21 @@ body>.portalGate.portalPhotoLogin,body>.portalLoading{flex:1;min-height:0}
   background-position:center;background-size:cover;
  }
 }
+
+/* Fit the complete medical scene inside a consistent responsive banner. */
+@media screen {
+ main .page.active{background-image:none;background-color:#111c20}
+ main .page.active::before{
+  width:100%;height:clamp(210px,28vw,360px);box-sizing:border-box;
+  background-image:var(--section-image);background-color:#0b151b;
+  background-size:contain;background-position:center;background-repeat:no-repeat;
+  box-shadow:none;margin:0 0 24px;
+ }
+ .pagehero img{object-fit:contain;background:#0b151b}
+ @media(max-width:700px){
+  main .page.active::before{height:auto;aspect-ratio:3/2;margin-bottom:18px}
+ }
+}
 </style></head>
 <body>
 <div id="portalLoading" role="status" style="padding:20px;text-align:center"><span id="portalLoadingText">Проверяем вход…</span> <button id="portalLoadingRetry" class="action secondary" type="button" hidden onclick="location.reload()">Повторить</button></div>
